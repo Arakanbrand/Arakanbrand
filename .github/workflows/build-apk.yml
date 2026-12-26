@@ -2,7 +2,9 @@ name: Build Android TV APK
 
 on:
 push:
-branches: [ main, master ]
+branches:
+- main
+- master
 workflow_dispatch:
 
 jobs:
@@ -19,10 +21,7 @@ steps:
       distribution: temurin
       java-version: '17'
 
-  - name: Set up Android SDK
-    uses: android-actions/setup-android@v3
-
-  - name: Setup Gradle
+  - name: Set up Gradle
     uses: gradle/actions/setup-gradle@v4
     with:
       gradle-version: '8.10.2'
